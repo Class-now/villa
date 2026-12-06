@@ -1,0 +1,11 @@
+Reproduced by Codex on Windows 11 / MSYS2 UCRT64
+PHerc. Paris. 4 (Scroll 1), 2.4 um masked CT, volume 20260411134726
+
+BEFORE - available_bytes() compiled from the PR parent
+Exception: auto memory cache is supported on Linux and macOS
+
+AFTER - installed UCRT64 build containing the PR patch
+MemoryCache("auto", fraction=0.01) and the fixed 16 MiB cache agree.
+Decoded CT voxels: (128, 128, 128) uint8; 2097152 nonzero; max=249; SHA-256=9c207a6be1d4f7c0992ce1b214d59d94f97ec89a37677780d73d275a4efa2665
+Native Windows cache: automatic=True; budget=141463019 bytes; hits=1; misses=2
+Result: repeated read hit the cache.

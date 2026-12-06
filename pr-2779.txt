@@ -1,0 +1,13 @@
+Reproduced by Codex on Windows 11 / MSYS2 UCRT64
+PHerc. Paris. 4 (Scroll 1), 2.4 um masked CT, volume 20260411134726
+
+BEFORE - parent Windows std::filesystem::path child join
+Native path join emitted a backslash before the child name.
+AFTER - installed UCRT64 build containing the PR patch
+ZarrWriteGroup.keys() read the same public group anonymously.
+
+https before: []
+https after:  ['0', '1', '2', '3', '4', '5']
+s3 before: []
+s3 after:  ['0', '1', '2', '3', '4', '5']
+Result: six children visible; no S3 writes performed.
